@@ -16,6 +16,11 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    @page {
+      size: 210mm 290mm;
+      margin: 0;
+    }
+
     body {
       background-color: #2B2A2E;
       font-family: 'Cormorant Garamond', serif;
@@ -26,16 +31,22 @@
 
     .page {
       width: 210mm;
-      height: 297mm;
+      height: 289.5mm;
       margin: 12mm auto;
       background-color: #F6EBD6;
-      padding: 13mm;
+      padding: 12mm 13mm;
       position: relative;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
       page-break-after: always;
+      break-after: page;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
     }
 
     .watermark {
@@ -43,8 +54,8 @@
       top: 52%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 145mm;
-      height: 145mm;
+      width: 142mm;
+      height: 142mm;
       object-fit: contain;
       opacity: 0.055;
       pointer-events: none;
@@ -63,7 +74,7 @@
 
     .frame-inner {
       border: 1.2px solid rgba(138, 93, 27, 0.8);
-      padding: 13mm 15mm 13mm;
+      padding: 11mm 15mm 11mm;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -74,15 +85,15 @@
 
     .corner-box {
       position: absolute;
-      width: 35mm;
-      height: 35mm;
+      width: 31mm;
+      height: 31mm;
       color: var(--gold-deep);
       pointer-events: none;
     }
-    .corner-box.tl { top: 2mm; left: 2mm; }
-    .corner-box.tr { top: 2mm; right: 2mm; }
-    .corner-box.bl { bottom: 2mm; left: 2mm; }
-    .corner-box.br { bottom: 2mm; right: 2mm; }
+    .corner-box.tl { top: 2.5mm; left: 2.5mm; }
+    .corner-box.tr { top: 2.5mm; right: 2.5mm; }
+    .corner-box.bl { bottom: 2.5mm; left: 2.5mm; }
+    .corner-box.br { bottom: 2.5mm; right: 2.5mm; }
 
     .corner-svg { width: 100%; height: 100%; }
     .corner-box.tr .corner-svg { transform: scaleX(-1); }
@@ -91,13 +102,13 @@
 
     .corner-suit {
       position: absolute;
-      font-size: 19pt;
+      font-size: 18pt;
       line-height: 1;
     }
-    .corner-box.tl .corner-suit { top: 5mm; left: 5.5mm; color: var(--ink-dark); }
-    .corner-box.tr .corner-suit { top: 5mm; right: 5.5mm; color: var(--wine-ink); }
-    .corner-box.bl .corner-suit { bottom: 5mm; left: 5.5mm; color: var(--ink-dark); }
-    .corner-box.br .corner-suit { bottom: 5mm; right: 5.5mm; color: var(--wine-ink); }
+    .corner-box.tl .corner-suit { top: 6.5mm; left: 7mm; color: var(--ink-dark); }
+    .corner-box.tr .corner-suit { top: 6.5mm; right: 7mm; color: var(--wine-ink); }
+    .corner-box.bl .corner-suit { bottom: 6.5mm; left: 7mm; color: var(--ink-dark); }
+    .corner-box.br .corner-suit { bottom: 6.5mm; right: 7mm; color: var(--wine-ink); }
 
     .side-suit-medallion {
       position: absolute;
@@ -111,8 +122,8 @@
       pointer-events: none;
       z-index: 2;
     }
-    .side-suit-medallion.left { left: 2.5mm; }
-    .side-suit-medallion.right { right: 2.5mm; }
+    .side-suit-medallion.left { left: 2.8mm; }
+    .side-suit-medallion.right { right: 2.8mm; }
     .side-suit-medallion .orn { font-size: 11pt; line-height: 1; }
     .side-suit-medallion .suit-big { font-size: 20pt; line-height: 1; }
 
@@ -123,7 +134,7 @@
       align-items: center;
       justify-content: center;
       gap: 4mm;
-      margin-bottom: 2mm;
+      margin-bottom: 1.5mm;
       color: var(--gold-deep);
     }
 
@@ -140,18 +151,18 @@
     .suit-red { color: var(--wine-ink); }
 
     .order-title {
-      font-size: 29pt;
+      font-size: 28.5pt;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-dark);
       line-height: 1.1;
-      margin-bottom: 3mm;
+      margin-bottom: 2.5mm;
       text-shadow: 0.3px 0.3px 0 rgba(26, 14, 6, 0.3);
     }
 
     .doc-subtitle {
-      font-size: 12.5pt;
+      font-size: 12pt;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -174,11 +185,11 @@
     .main-block { margin: auto 0; padding: 1mm 0; position: relative; z-index: 2; }
 
     .intro-text {
-      font-size: 15.5pt;
+      font-size: 15pt;
       font-weight: 700;
       font-style: italic;
       color: var(--ink-brown);
-      margin-bottom: 2mm;
+      margin-bottom: 1.5mm;
     }
 
     .name-row {
@@ -194,7 +205,7 @@
 
     .recipient-name {
       font-family: 'Alex Brush', cursive;
-      font-size: 47pt;
+      font-size: 46pt;
       font-weight: 400;
       color: var(--ink-dark);
       line-height: 1.15;
@@ -203,31 +214,31 @@
       text-shadow: 0.6px 0.7px 0.4px rgba(26, 14, 6, 0.35);
     }
 
-    .name-divider-wrap { margin: -1mm auto 3.5mm; }
+    .name-divider-wrap { margin: -1mm auto 3mm; }
 
     .award-label {
-      font-size: 15pt;
+      font-size: 14.5pt;
       font-weight: 700;
       font-style: italic;
       color: var(--ink-brown);
-      margin-bottom: 3mm;
+      margin-bottom: 2.5mm;
     }
 
     .title-badge {
-      font-size: 23.5pt;
+      font-size: 23pt;
       font-weight: 700;
       font-style: italic;
       color: var(--wine-ink);
-      line-height: 1.24;
-      margin-bottom: 5.5mm;
+      line-height: 1.22;
+      margin-bottom: 4.5mm;
       padding: 0 2mm;
       text-shadow: 0.25px 0.25px 0 rgba(89, 20, 32, 0.25);
     }
 
     .citation-text {
-      font-size: 16pt;
+      font-size: 15.5pt;
       font-weight: 700;
-      line-height: 1.48;
+      line-height: 1.45;
       color: var(--ink-dark);
       max-width: 150mm;
       margin: 0 auto;
@@ -239,8 +250,8 @@
       justify-content: space-between;
       align-items: flex-end;
       text-align: left;
-      margin-top: 2mm;
-      padding: 2mm 4mm 6mm 10mm;
+      margin-top: 1.5mm;
+      padding: 1.5mm 4mm 5mm 10mm;
       position: relative;
       z-index: 2;
       gap: 4mm;
@@ -249,16 +260,16 @@
     .sign-area { max-width: 82mm; padding-bottom: 2mm; flex-shrink: 1; }
 
     .sign-org {
-      font-size: 15.5pt;
+      font-size: 15pt;
       font-weight: 700;
       color: var(--ink-dark);
-      line-height: 1.25;
-      margin-bottom: 2mm;
+      line-height: 1.22;
+      margin-bottom: 1.5mm;
       text-shadow: 0.2px 0.2px 0 rgba(26, 14, 6, 0.25);
     }
 
     .sign-city {
-      font-size: 11pt;
+      font-size: 10.5pt;
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -267,14 +278,14 @@
 
     .seal-stamp-box {
       position: relative;
-      width: 64mm;
-      height: 64mm;
+      width: 62mm;
+      height: 62mm;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       margin-right: -2mm;
-      margin-bottom: -3mm;
+      margin-bottom: -2.5mm;
       transform: rotate(-6deg);
       pointer-events: none;
     }
@@ -282,7 +293,7 @@
     .seal-img { width: 100%; height: 100%; object-fit: contain; }
 
     @media print {
-      body { background: none; }
+      html, body { background: none; margin: 0; padding: 0; }
       .page { margin: 0; box-shadow: none; background: transparent !important; }
     }
   </style>
@@ -290,13 +301,13 @@
 <body>
   <div id="diplomas-container"></div>
   <script>
-    const cornerFlourishSVG = `
+    const cornerGeometricSVG = `
       <svg class="corner-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round">
-        <path d="M6 114 C6 54, 18 18, 114 6" stroke-width="2.4"/>
-        <path d="M15 98 C17 52, 34 28, 98 15" stroke-width="1.4"/>
-        <path d="M6 114 C22 114, 34 100, 23 87 C15 78, 4 86, 12 97" stroke-width="1.7"/>
-        <path d="M114 6 C114 22, 100 34, 87 23 C78 15, 86 4, 97 12" stroke-width="1.7"/>
-        <path d="M46 46 C58 32, 74 42, 62 56 C52 66, 38 54, 48 44" stroke-width="1.5"/>
+        <path d="M16 114 V16 H114" stroke-width="2.2"/>
+        <path d="M6 94 V26 H26 V6 H94" stroke-width="1.3"/>
+        <polygon points="16,9 18.5,13.5 23,16 18.5,18.5 16,23 13.5,18.5 9,16 13.5,13.5" fill="currentColor" stroke="none"/>
+        <circle cx="38" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+        <circle cx="16" cy="38" r="2.2" fill="currentColor" stroke="none"/>
       </svg>
     `;
 
@@ -400,7 +411,7 @@
         subtitle: "Почётный Диплом Высшего Ковена — 2026",
         name: "Анна Южанина",
         title: "«Архитектор Победных Заклинаний и Укротительница Конверсии»",
-        text: "За блестящую аналитику, умение превращать «прочие продажи» в личные триумфы, неиссякаемый драйв идей и вдохновение, с которым каждый шаг становится новой личной победой!",
+        text: "За блестящую аналитику, умение превращать «прочие продажи» в личные триумфы, неиссякаемый драйв идей и вдохновение, с которым каждый шаг ведет к успеху!",
         org: "С благодарностью от Ковена Puig СПб"
       },
       {
@@ -422,20 +433,20 @@
         <img src="IMG_8604.jpeg" class="watermark">
         <div class="frame-outer">
           <div class="frame-inner">
-            <div class="corner-box tl">${cornerFlourishSVG}<span class="corner-suit">♠</span></div>
-            <div class="corner-box tr">${cornerFlourishSVG}<span class="corner-suit">♥</span></div>
-            <div class="corner-box bl">${cornerFlourishSVG}<span class="corner-suit">♣</span></div>
-            <div class="corner-box br">${cornerFlourishSVG}<span class="corner-suit">♦</span></div>
+            <div class="corner-box tl">${cornerGeometricSVG}<span class="corner-suit">♠</span></div>
+            <div class="corner-box tr">${cornerGeometricSVG}<span class="corner-suit">♥</span></div>
+            <div class="corner-box bl">${cornerGeometricSVG}<span class="corner-suit">♣</span></div>
+            <div class="corner-box br">${cornerGeometricSVG}<span class="corner-suit">♦</span></div>
 
             <div class="side-suit-medallion left">
-              <span class="orn">❧</span>
+              <span class="orn">✦</span>
               <span class="suit-big suit-black">♣</span>
-              <span class="orn">❧</span>
+              <span class="orn">✦</span>
             </div>
             <div class="side-suit-medallion right">
-              <span class="orn">❧</span>
+              <span class="orn">✦</span>
               <span class="suit-big suit-red">♥</span>
-              <span class="orn">❧</span>
+              <span class="orn">✦</span>
             </div>
 
             <div class="header-block">
