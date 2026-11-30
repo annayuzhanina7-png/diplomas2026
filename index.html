@@ -505,7 +505,41 @@
         </div>
       `;
       container.appendChild(page);
-    });
+    });    // Программно удаляем белый фон с картинки и делаем сургучный оттиск
+    const rawImg = new Image();
+    rawImg.src = "IMG_8604.jpeg";
+    rawImg.onload = function () {
+      const canvas = document.createElement("canvas");
+      canvas.width = rawImg.width;
+      canvas.height = rawImg.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(rawImg, 0, 0);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imgData.data;
+
+      for (let i = 0; i < d.length; i += 4) {
+        const brightness = (d[i] + d[i + 1] + d[i + 2]) / 3;
+        if (brightness > 225) {
+          d[i + 3] = 0; // Делаем светлый фон полностью прозрачным
+        } else {
+          // Окрашиваем оттиск в глубокий винно-сургучный цвет
+          d[i] = Math.min(255, d[i] * 0.75 + 75);
+          d[i + 1] = d[i + 1] * 0.25;
+          d[i + 2] = d[i + 2] * 0.32;
+          d[i + 3] = 225;
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      const cleanStampUrl = canvas.toDataURL("image/png");
+
+      document.querySelectorAll(".seal-img").forEach(el => {
+        el.src = cleanStampUrl;
+        el.style.filter = "drop-shadow(1px 2px 1.5px rgba(75, 12, 22, 0.45))";
+      });
+    };
+
   </script>
 </body>
 </html>
