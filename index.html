@@ -5,10 +5,10 @@
   <title>Дипломы — Орден Золотого Флакона Puig 2026</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-parchment: #FAF6EE;
+      --bg-parchment: #FAF5EB;
       --ink-dark: #18171A;
       --ink-muted: #4A4642;
       --gold-main: #B58E43;
@@ -35,27 +35,44 @@
       height: 297mm;
       margin: 12mm auto;
       background-color: var(--bg-parchment);
-      background-image: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #F4EDE0 100%);
-      padding: 14mm;
+      background-image: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #EFE5D3 100%);
+      padding: 12mm;
       position: relative;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
       page-break-after: always;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Водяной знак флакона по центру листа */
+    .watermark {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 135mm;
+      height: 135mm;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .frame-outer {
-      border: 2px solid var(--gold-main);
+      border: 2.5px solid var(--gold-main);
       padding: 4mm;
       height: 100%;
       display: flex;
       flex-direction: column;
       position: relative;
+      z-index: 1;
     }
 
     .frame-inner {
-      border: 1px solid rgba(181, 142, 67, 0.55);
-      padding: 14mm 16mm 14mm;
+      border: 1px solid rgba(181, 142, 67, 0.65);
+      padding: 12mm 14mm 12mm;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -64,152 +81,178 @@
       position: relative;
     }
 
+    /* Угловые декоративные ромбы */
     .corner {
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 18px;
+      height: 18px;
       border-color: var(--gold-dark);
       border-style: solid;
     }
-    .corner.tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
-    .corner.tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
-    .corner.bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
-    .corner.br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+    .corner.tl { top: 5px; left: 5px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 5px; right: 5px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 5px; left: 5px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 5px; right: 5px; border-width: 0 2px 2px 0; }
 
+    /* Шапка диплома */
     .header-block {
-      margin-top: 2mm;
+      margin-top: 1mm;
+    }
+
+    .crest-symbol {
+      font-size: 16pt;
+      color: var(--gold-dark);
+      letter-spacing: 0.3em;
+      margin-bottom: 2mm;
     }
 
     .order-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26pt;
+      font-size: 29pt;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-dark);
+      line-height: 1.1;
       margin-bottom: 3mm;
     }
 
     .doc-subtitle {
-      font-size: 10.5pt;
+      font-size: 11pt;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--wine-accent);
-      margin-bottom: 5mm;
+      margin-bottom: 4mm;
     }
 
-    .divider {
-      width: 110px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
-      margin: 0 auto;
+    .ornament-line {
+      font-size: 11pt;
+      color: var(--gold-main);
+      letter-spacing: 0.25em;
     }
 
+    /* Центральный блок */
     .main-block {
       margin: auto 0;
       padding: 4mm 0;
     }
 
     .intro-text {
-      font-size: 11pt;
+      font-size: 12.5pt;
       color: var(--ink-muted);
-      margin-bottom: 5mm;
+      margin-bottom: 4mm;
     }
 
     .recipient-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 34pt;
+      font-size: 38pt;
       font-weight: 700;
       color: var(--ink-dark);
       line-height: 1.1;
       margin-bottom: 4mm;
-      border-bottom: 1px solid rgba(181, 142, 67, 0.45);
+      border-bottom: 1.5px solid rgba(181, 142, 67, 0.55);
       display: inline-block;
-      padding: 0 12mm 2mm;
+      padding: 0 10mm 2.5mm;
     }
 
     .award-label {
-      font-size: 10.5pt;
+      font-size: 12pt;
       color: var(--ink-muted);
       margin-bottom: 4mm;
     }
 
     .title-badge {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 21pt;
+      font-size: 24pt;
       font-weight: 700;
       font-style: italic;
       color: var(--gold-dark);
-      line-height: 1.25;
+      line-height: 1.22;
       margin-bottom: 7mm;
-      padding: 0 4mm;
+      padding: 0 2mm;
     }
 
     .citation-text {
-      font-size: 11pt;
-      line-height: 1.65;
+      font-size: 13.5pt;
+      line-height: 1.6;
       color: var(--ink-dark);
-      max-width: 148mm;
+      max-width: 156mm;
       margin: 0 auto;
     }
 
+    /* Подвал и печать */
     .footer-block {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       text-align: left;
-      margin-top: 6mm;
+      margin-top: 4mm;
       padding-top: 4mm;
+      border-top: 1px solid rgba(181, 142, 67, 0.3);
     }
 
     .sign-area {
-      max-width: 95mm;
+      max-width: 100mm;
+      padding-bottom: 2mm;
     }
 
     .sign-org {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 14pt;
+      font-size: 16pt;
       font-weight: 700;
       color: var(--ink-dark);
       margin-bottom: 2mm;
     }
 
     .sign-city {
-      font-size: 9.5pt;
+      font-size: 10.5pt;
+      font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
+    /* Круглая печать с летучей мышью */
     .seal-wrapper {
       position: relative;
-      width: 44mm;
-      height: 44mm;
+      width: 48mm;
+      height: 48mm;
       border-radius: 50%;
       border: 2px solid var(--gold-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(244,234,213,0.75) 100%);
-      box-shadow: 0 0 0 3px var(--bg-parchment), 0 0 0 4px rgba(181, 142, 67, 0.5);
-      transform: rotate(-6deg);
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(244,234,213,0.85) 100%);
+      box-shadow: 0 0 0 3px var(--bg-parchment), 0 0 0 4.5px rgba(181, 142, 67, 0.55);
+      transform: rotate(-7deg);
     }
 
     .seal-ring-text {
       position: absolute;
-      inset: 2mm;
+      inset: 2.2mm;
       border-radius: 50%;
       border: 1px dashed var(--gold-dark);
       pointer-events: none;
     }
 
+    .seal-caption-top, .seal-caption-bottom {
+      position: absolute;
+      font-size: 5.5pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+    .seal-caption-top { top: 3.5mm; }
+    .seal-caption-bottom { bottom: 3.5mm; }
+
     .seal-img {
-      width: 34mm;
-      height: 34mm;
+      width: 31mm;
+      height: 31mm;
       object-fit: contain;
       mix-blend-mode: multiply;
-      filter: contrast(1.08);
+      filter: contrast(1.1);
     }
 
     @media print {
@@ -321,6 +364,7 @@
       const page = document.createElement('div');
       page.className = 'page';
       page.innerHTML = `
+        <img src="IMG_8604.jpeg" class="watermark">
         <div class="frame-outer">
           <div class="frame-inner">
             <span class="corner tl"></span>
@@ -329,9 +373,10 @@
             <span class="corner br"></span>
 
             <div class="header-block">
+              <div class="crest-symbol">✦ ❖ ✦</div>
               <div class="order-title">Орден Золотого Флакона</div>
               <div class="doc-subtitle">${item.subtitle}</div>
-              <div class="divider"></div>
+              <div class="ornament-line">─── ✦ ───</div>
             </div>
 
             <div class="main-block">
@@ -347,11 +392,11 @@
                 <div class="sign-org">${item.org}</div>
                 <div class="sign-city">Санкт-Петербург • Декабрь 2026</div>
               </div>
-              <div class="seal-wrapper" title="Печать Ордена Золотого Флакона">
+              <div class="seal-wrapper">
                 <div class="seal-ring-text"></div>
-               <img src="IMG_8604.jpeg" alt="Печать Ордена" class="seal-img" />
- Ордена" class="seal-img" />
-  Ордена" class="seal-img" />
+                <span class="seal-caption-top">Северный Ковен</span>
+                <img src="IMG_8604.jpeg" class="seal-img">
+                <span class="seal-caption-bottom">PUIG • 2026</span>
               </div>
             </div>
           </div>
@@ -362,4 +407,3 @@
   </script>
 </body>
 </html>
-
