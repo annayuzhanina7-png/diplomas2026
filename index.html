@@ -5,13 +5,12 @@
   <title>Дипломы — Орден Золотого Флакона Puig 2026</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink-dark: #1F1209;
-      --ink-brown: #3B2314;
+      --ink-dark: #1A0E06;
+      --ink-brown: #331D0F;
       --gold-deep: #8A5D1B;
-      --gold-mid: #B07D2B;
       --wine-ink: #591420;
     }
 
@@ -52,13 +51,13 @@
       height: 145mm;
       object-fit: contain;
       mix-blend-mode: multiply;
-      opacity: 0.055;
+      opacity: 0.05;
       pointer-events: none;
       z-index: 0;
     }
 
     .frame-outer {
-      border: 2px solid var(--gold-deep);
+      border: 2.2px solid var(--gold-deep);
       padding: 3mm;
       height: 100%;
       display: flex;
@@ -68,8 +67,8 @@
     }
 
     .frame-inner {
-      border: 1px solid rgba(138, 93, 27, 0.75);
-      padding: 13mm 15mm 14mm;
+      border: 1.2px solid rgba(138, 93, 27, 0.8);
+      padding: 13mm 14mm 13mm;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -142,17 +141,18 @@
     .suit-red { color: var(--wine-ink); }
 
     .order-title {
-      font-size: 28pt;
+      font-size: 29pt;
       font-weight: 700;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-dark);
       line-height: 1.1;
       margin-bottom: 3mm;
+      text-shadow: 0.3px 0.3px 0 rgba(26, 14, 6, 0.3);
     }
 
     .doc-subtitle {
-      font-size: 12pt;
+      font-size: 12.5pt;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -171,19 +171,19 @@
     /* Центральный блок */
     .main-block {
       margin: auto 0;
-      padding: 2mm 0;
+      padding: 1mm 0;
       position: relative;
       z-index: 2;
     }
 
     .intro-text {
-      font-size: 15pt;
+      font-size: 15.5pt;
+      font-weight: 700;
       font-style: italic;
       color: var(--ink-brown);
       margin-bottom: 2mm;
     }
 
-    /* Строка имени с боковыми каллиграфическими вензелями */
     .name-row {
       display: flex;
       align-items: center;
@@ -204,13 +204,13 @@
 
     .recipient-name {
       font-family: 'Alex Brush', cursive;
-      font-size: 46pt;
+      font-size: 47pt;
       font-weight: 400;
       color: var(--ink-dark);
       line-height: 1.15;
       white-space: nowrap;
       padding: 0 2mm;
-      text-shadow: 0.4px 0.6px 0.8px rgba(31, 18, 9, 0.22);
+      text-shadow: 0.6px 0.7px 0.4px rgba(26, 14, 6, 0.35);
     }
 
     .name-underline-svg {
@@ -222,98 +222,94 @@
     }
 
     .award-label {
-      font-size: 14.5pt;
+      font-size: 15pt;
+      font-weight: 700;
       font-style: italic;
       color: var(--ink-brown);
       margin-bottom: 3mm;
     }
 
-    /* Титул благородным курсивом */
     .title-badge {
-      font-size: 23pt;
+      font-size: 23.5pt;
       font-weight: 700;
       font-style: italic;
       color: var(--wine-ink);
-      line-height: 1.25;
-      margin-bottom: 6mm;
+      line-height: 1.24;
+      margin-bottom: 5.5mm;
       padding: 0 2mm;
+      text-shadow: 0.25px 0.25px 0 rgba(89, 20, 32, 0.25);
     }
 
-    /* Чёткий печатный текст заслуг */
+    /* Более жирный и плотный основной текст */
     .citation-text {
-      font-size: 15.5pt;
-      font-weight: 600;
-      line-height: 1.52;
+      font-size: 16pt;
+      font-weight: 700;
+      line-height: 1.48;
       color: var(--ink-dark);
-      max-width: 152mm;
+      max-width: 154mm;
       margin: 0 auto;
+      text-shadow: 0.2px 0.2px 0 rgba(26, 14, 6, 0.25);
     }
 
-    /* Подвал и печать с отступом от нижних вензелей */
+    /* Подвал: подпись слева, оттиск печати правее без наложения */
     .footer-block {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       text-align: left;
       margin-top: 2mm;
-      padding: 3mm 12mm 5mm;
+      padding: 2mm 4mm 6mm 10mm;
       position: relative;
       z-index: 2;
+      gap: 6mm;
     }
 
     .sign-area {
-      max-width: 82mm;
+      max-width: 86mm;
       padding-bottom: 2mm;
+      flex-shrink: 1;
     }
 
     .sign-org {
-      font-size: 15pt;
+      font-size: 15.5pt;
       font-weight: 700;
       color: var(--ink-dark);
       line-height: 1.25;
       margin-bottom: 2mm;
+      text-shadow: 0.2px 0.2px 0 rgba(26, 14, 6, 0.25);
     }
 
     .sign-city {
-      font-size: 10.5pt;
+      font-size: 11pt;
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink-brown);
     }
 
-    /* Увеличенная печать во весь круг без белого фона */
-    .seal-wrapper {
+    /* Оттиск печати по силуэту флакона с мышью (без круга, смещён правее) */
+    .seal-stamp-box {
       position: relative;
-      width: 54mm;
-      height: 54mm;
-      border-radius: 50%;
-      border: 2px solid var(--gold-deep);
+      width: 58mm;
+      height: 58mm;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
-      box-shadow: 0 0 0 3px transparent, 0 0 0 4.5px rgba(138, 93, 27, 0.65);
-      transform: rotate(-6deg);
-      overflow: hidden;
-    }
-
-    .seal-ring {
-      position: absolute;
-      inset: 2.2mm;
-      border-radius: 50%;
-      border: 1px dashed var(--gold-deep);
+      flex-shrink: 0;
+      margin-right: -2mm;
+      margin-bottom: -2mm;
+      transform: rotate(-8deg);
       pointer-events: none;
-      z-index: 2;
     }
 
     .seal-img {
-      width: 51mm;
-      height: 51mm;
-      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       mix-blend-mode: multiply;
-      filter: contrast(1.2) brightness(1.05);
-      z-index: 1;
+      /* Эффект чернильно-сургучного оттиска по контуру фигуры */
+      filter: contrast(1.45) brightness(1.06) sepia(0.45) hue-rotate(-18deg) saturate(1.6) drop-shadow(0 0 1px rgba(89, 20, 32, 0.35));
+      opacity: 0.88;
     }
 
     @media print {
@@ -331,31 +327,31 @@
   <script>
     const cornerFlourishSVG = `
       <svg class="corner-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round">
-        <path d="M6 114 C6 54, 18 18, 114 6" stroke-width="2.2"/>
-        <path d="M15 98 C17 52, 34 28, 98 15" stroke-width="1.3"/>
-        <path d="M6 114 C22 114, 34 100, 23 87 C15 78, 4 86, 12 97" stroke-width="1.6"/>
-        <path d="M114 6 C114 22, 100 34, 87 23 C78 15, 86 4, 97 12" stroke-width="1.6"/>
-        <path d="M44 44 C56 30, 72 40, 60 54 C50 64, 36 52, 46 42" stroke-width="1.4"/>
+        <path d="M6 114 C6 54, 18 18, 114 6" stroke-width="2.4"/>
+        <path d="M15 98 C17 52, 34 28, 98 15" stroke-width="1.4"/>
+        <path d="M6 114 C22 114, 34 100, 23 87 C15 78, 4 86, 12 97" stroke-width="1.7"/>
+        <path d="M114 6 C114 22, 100 34, 87 23 C78 15, 86 4, 97 12" stroke-width="1.7"/>
+        <path d="M44 44 C56 30, 72 40, 60 54 C50 64, 36 52, 46 42" stroke-width="1.5"/>
       </svg>
     `;
 
     const sideWingSVG = `
       <svg viewBox="0 0 100 44" fill="none" stroke="currentColor" stroke-linecap="round">
-        <path d="M96 22 C74 6, 48 38, 22 22 C10 14, 4 24, 14 31 C22 36, 30 28, 24 21" stroke-width="1.6"/>
-        <path d="M84 22 C68 14, 54 28, 40 22" stroke-width="1.1"/>
-        <circle cx="8" cy="22" r="2" fill="currentColor"/>
+        <path d="M96 22 C74 6, 48 38, 22 22 C10 14, 4 24, 14 31 C22 36, 30 28, 24 21" stroke-width="1.7"/>
+        <path d="M84 22 C68 14, 54 28, 40 22" stroke-width="1.2"/>
+        <circle cx="8" cy="22" r="2.2" fill="currentColor"/>
       </svg>
     `;
 
     const dividerFlourishSVG = `
       <svg viewBox="0 0 380 38" fill="none" stroke="currentColor" stroke-linecap="round">
-        <path d="M190 19 C162 4, 130 34, 98 19 C72 7, 42 28, 12 19" stroke-width="1.6"/>
-        <path d="M190 19 C218 4, 250 34, 282 19 C308 7, 338 28, 368 19" stroke-width="1.6"/>
-        <path d="M152 19 C140 7, 124 10, 127 21 C129 30, 144 27, 140 17" stroke-width="1.3"/>
-        <path d="M228 19 C240 7, 256 10, 253 21 C251 30, 236 27, 240 17" stroke-width="1.3"/>
+        <path d="M190 19 C162 4, 130 34, 98 19 C72 7, 42 28, 12 19" stroke-width="1.7"/>
+        <path d="M190 19 C218 4, 250 34, 282 19 C308 7, 338 28, 368 19" stroke-width="1.7"/>
+        <path d="M152 19 C140 7, 124 10, 127 21 C129 30, 144 27, 140 17" stroke-width="1.4"/>
+        <path d="M228 19 C240 7, 256 10, 253 21 C251 30, 236 27, 240 17" stroke-width="1.4"/>
         <path d="M190 7 L195 19 L190 31 L185 19 Z" fill="currentColor"/>
-        <circle cx="171" cy="19" r="2.2" fill="currentColor"/>
-        <circle cx="209" cy="19" r="2.2" fill="currentColor"/>
+        <circle cx="171" cy="19" r="2.3" fill="currentColor"/>
+        <circle cx="209" cy="19" r="2.3" fill="currentColor"/>
       </svg>
     `;
 
@@ -447,7 +443,7 @@
       {
         subtitle: "Почётный Диплом Высшего Ковена — 2026",
         name: "Екатерина Фролова",
-        title: "«Магистр Идеальной Выкладки и Повелительница Корнера»",
+        title: "«Магистр Идеальной Авторизации и Повелительница Корнера»",
         text: "За магическое умение держать пульс всей территории, наводить безупречную красоту в каждом магазине, растить звёзд продаж и заряжать всю команду на триумфальный результат!",
         org: "С благодарностью от Ковена Puig СПб"
       }
@@ -501,8 +497,7 @@
                 <div class="sign-org">${item.org}</div>
                 <div class="sign-city">Санкт-Петербург • Декабрь 2026</div>
               </div>
-              <div class="seal-wrapper">
-                <div class="seal-ring"></div>
+              <div class="seal-stamp-box">
                 <img src="IMG_8604.jpeg" class="seal-img">
               </div>
             </div>
