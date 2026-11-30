@@ -50,9 +50,7 @@
       width: 145mm;
       height: 145mm;
       object-fit: contain;
-      mix-blend-mode: multiply;
-      filter: brightness(1.15) contrast(1.6);
-      opacity: 0.05;
+      opacity: 0.055;
       pointer-events: none;
       z-index: 0;
     }
@@ -69,7 +67,7 @@
 
     .frame-inner {
       border: 1.2px solid rgba(138, 93, 27, 0.8);
-      padding: 13mm 14mm 13mm;
+      padding: 13mm 15mm 13mm;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -78,11 +76,11 @@
       position: relative;
     }
 
-    /* Угловые вензеля с карточными мастями */
+    /* Угловые вензеля с крупными мастями */
     .corner-box {
       position: absolute;
-      width: 34mm;
-      height: 34mm;
+      width: 35mm;
+      height: 35mm;
       color: var(--gold-deep);
       pointer-events: none;
     }
@@ -101,13 +99,38 @@
 
     .corner-suit {
       position: absolute;
-      font-size: 15pt;
+      font-size: 19pt;
       line-height: 1;
     }
-    .corner-box.tl .corner-suit { top: 5.5mm; left: 6mm; color: var(--ink-dark); }
-    .corner-box.tr .corner-suit { top: 5.5mm; right: 6mm; color: var(--wine-ink); }
-    .corner-box.bl .corner-suit { bottom: 5.5mm; left: 6mm; color: var(--ink-dark); }
-    .corner-box.br .corner-suit { bottom: 5.5mm; right: 6mm; color: var(--wine-ink); }
+    .corner-box.tl .corner-suit { top: 5mm; left: 5.5mm; color: var(--ink-dark); }
+    .corner-box.tr .corner-suit { top: 5mm; right: 5.5mm; color: var(--wine-ink); }
+    .corner-box.bl .corner-suit { bottom: 5mm; left: 5.5mm; color: var(--ink-dark); }
+    .corner-box.br .corner-suit { bottom: 5mm; right: 5.5mm; color: var(--wine-ink); }
+
+    /* Боковые центральные медальоны на пустых полях слева и справа */
+    .side-suit-medallion {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5mm;
+      color: var(--gold-deep);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .side-suit-medallion.left { left: 2.5mm; }
+    .side-suit-medallion.right { right: 2.5mm; }
+
+    .side-suit-medallion .orn {
+      font-size: 11pt;
+      line-height: 1;
+    }
+    .side-suit-medallion .suit-big {
+      font-size: 20pt;
+      line-height: 1;
+    }
 
     /* Шапка */
     .header-block {
@@ -133,7 +156,7 @@
     .ribbon-wing.right { transform: scaleX(-1); }
 
     .suits-cluster {
-      font-size: 13pt;
+      font-size: 19pt;
       letter-spacing: 0.25em;
       display: inline-flex;
       align-items: center;
@@ -158,15 +181,30 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--wine-ink);
-      margin-bottom: 2.5mm;
+      margin-bottom: 2mm;
     }
 
-    .mid-flourish-svg {
-      width: 96mm;
-      height: 10mm;
-      color: var(--gold-deep);
+    /* Разделители с крупной мастью строго по центру */
+    .divider-with-suit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
       margin: 0 auto;
-      display: block;
+    }
+
+    .divider-half-svg {
+      width: 44mm;
+      height: 9mm;
+      color: var(--gold-deep);
+    }
+    .divider-half-svg.right {
+      transform: scaleX(-1);
+    }
+
+    .center-suit {
+      font-size: 18pt;
+      line-height: 1;
     }
 
     /* Центральный блок */
@@ -214,12 +252,8 @@
       text-shadow: 0.6px 0.7px 0.4px rgba(26, 14, 6, 0.35);
     }
 
-    .name-underline-svg {
-      width: 118mm;
-      height: 9mm;
-      color: var(--gold-deep);
-      margin: -2mm auto 3.5mm;
-      display: block;
+    .name-divider-wrap {
+      margin: -1mm auto 3.5mm;
     }
 
     .award-label {
@@ -246,7 +280,7 @@
       font-weight: 700;
       line-height: 1.48;
       color: var(--ink-dark);
-      max-width: 154mm;
+      max-width: 150mm;
       margin: 0 auto;
       text-shadow: 0.2px 0.2px 0 rgba(26, 14, 6, 0.25);
     }
@@ -287,18 +321,18 @@
       color: var(--ink-brown);
     }
 
-    /* Сургучный оттиск без белого фона, крупный и с живой деформацией штампа */
+    /* Естественный оттиск флакона без белого фона и без красного окрашивания */
     .seal-stamp-box {
       position: relative;
-      width: 68mm;
-      height: 68mm;
+      width: 64mm;
+      height: 64mm;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-right: -4mm;
-      margin-bottom: -4mm;
-      transform: rotate(-11deg) skew(-4deg, 2deg) scaleX(1.06);
+      margin-right: -2mm;
+      margin-bottom: -3mm;
+      transform: rotate(-6deg);
       pointer-events: none;
     }
 
@@ -306,10 +340,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      mix-blend-mode: multiply;
-      /* Выжигаем серый фон в чисто-белый (исчезает при multiply) + винно-сургучный оттенок */
-      filter: brightness(1.14) contrast(1.85) sepia(0.75) hue-rotate(-32deg) saturate(2.6) drop-shadow(1px 2px 1.5px rgba(75, 12, 22, 0.45));
-      opacity: 0.9;
     }
 
     @media print {
@@ -331,7 +361,7 @@
         <path d="M15 98 C17 52, 34 28, 98 15" stroke-width="1.4"/>
         <path d="M6 114 C22 114, 34 100, 23 87 C15 78, 4 86, 12 97" stroke-width="1.7"/>
         <path d="M114 6 C114 22, 100 34, 87 23 C78 15, 86 4, 97 12" stroke-width="1.7"/>
-        <path d="M44 44 C56 30, 72 40, 60 54 C50 64, 36 52, 46 42" stroke-width="1.5"/>
+        <path d="M46 46 C58 32, 74 42, 62 56 C52 66, 38 54, 48 44" stroke-width="1.5"/>
       </svg>
     `;
 
@@ -343,15 +373,11 @@
       </svg>
     `;
 
-    const dividerFlourishSVG = `
-      <svg viewBox="0 0 380 38" fill="none" stroke="currentColor" stroke-linecap="round">
-        <path d="M190 19 C162 4, 130 34, 98 19 C72 7, 42 28, 12 19" stroke-width="1.7"/>
-        <path d="M190 19 C218 4, 250 34, 282 19 C308 7, 338 28, 368 19" stroke-width="1.7"/>
-        <path d="M152 19 C140 7, 124 10, 127 21 C129 30, 144 27, 140 17" stroke-width="1.4"/>
-        <path d="M228 19 C240 7, 256 10, 253 21 C251 30, 236 27, 240 17" stroke-width="1.4"/>
-        <path d="M190 7 L195 19 L190 31 L185 19 Z" fill="currentColor"/>
-        <circle cx="171" cy="19" r="2.3" fill="currentColor"/>
-        <circle cx="209" cy="19" r="2.3" fill="currentColor"/>
+    const halfBranchSVG = `
+      <svg viewBox="0 0 160 36" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M154 18 C126 4, 94 32, 62 18 C38 7, 18 26, 4 18" stroke-width="1.7"/>
+        <path d="M122 18 C110 7, 94 10, 97 20 C99 28, 114 26, 110 17" stroke-width="1.4"/>
+        <circle cx="142" cy="18" r="2.2" fill="currentColor"/>
       </svg>
     `;
 
@@ -463,6 +489,17 @@
             <div class="corner-box bl">${cornerFlourishSVG}<span class="corner-suit">♣</span></div>
             <div class="corner-box br">${cornerFlourishSVG}<span class="corner-suit">♦</span></div>
 
+            <div class="side-suit-medallion left">
+              <span class="orn">❧</span>
+              <span class="suit-big suit-black">♣</span>
+              <span class="orn">❧</span>
+            </div>
+            <div class="side-suit-medallion right">
+              <span class="orn">❧</span>
+              <span class="suit-big suit-red">♥</span>
+              <span class="orn">❧</span>
+            </div>
+
             <div class="header-block">
               <div class="suits-ribbon">
                 <div class="ribbon-wing">${sideWingSVG}</div>
@@ -476,7 +513,11 @@
               </div>
               <div class="order-title">Орден Золотого Флакона</div>
               <div class="doc-subtitle">${item.subtitle}</div>
-              <div class="mid-flourish-svg">${dividerFlourishSVG}</div>
+              <div class="divider-with-suit">
+                <div class="divider-half-svg">${halfBranchSVG}</div>
+                <span class="center-suit suit-red">♦</span>
+                <div class="divider-half-svg right">${halfBranchSVG}</div>
+              </div>
             </div>
 
             <div class="main-block">
@@ -486,7 +527,11 @@
                 <div class="recipient-name">${item.name}</div>
                 <div class="name-side-flourish right">${sideWingSVG}</div>
               </div>
-              <div class="name-underline-svg">${dividerFlourishSVG}</div>
+              <div class="divider-with-suit name-divider-wrap">
+                <div class="divider-half-svg">${halfBranchSVG}</div>
+                <span class="center-suit suit-black">♠</span>
+                <div class="divider-half-svg right">${halfBranchSVG}</div>
+              </div>
               <div class="award-label">официально удостоена высшего титула:</div>
               <div class="title-badge">${item.title}</div>
               <div class="citation-text">${item.text}</div>
@@ -496,50 +541,3 @@
               <div class="sign-area">
                 <div class="sign-org">${item.org}</div>
                 <div class="sign-city">Санкт-Петербург • Декабрь 2026</div>
-              </div>
-              <div class="seal-stamp-box">
-                <img src="IMG_8604.jpeg" class="seal-img">
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-      container.appendChild(page);
-    });    // Программно удаляем белый фон с картинки и делаем сургучный оттиск
-    const rawImg = new Image();
-    rawImg.src = "IMG_8604.jpeg";
-    rawImg.onload = function () {
-      const canvas = document.createElement("canvas");
-      canvas.width = rawImg.width;
-      canvas.height = rawImg.height;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(rawImg, 0, 0);
-
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const d = imgData.data;
-
-      for (let i = 0; i < d.length; i += 4) {
-        const brightness = (d[i] + d[i + 1] + d[i + 2]) / 3;
-        if (brightness > 225) {
-          d[i + 3] = 0; // Делаем светлый фон полностью прозрачным
-        } else {
-          // Окрашиваем оттиск в глубокий винно-сургучный цвет
-          d[i] = Math.min(255, d[i] * 0.75 + 75);
-          d[i + 1] = d[i + 1] * 0.25;
-          d[i + 2] = d[i + 2] * 0.32;
-          d[i + 3] = 225;
-        }
-      }
-
-      ctx.putImageData(imgData, 0, 0);
-      const cleanStampUrl = canvas.toDataURL("image/png");
-
-      document.querySelectorAll(".seal-img").forEach(el => {
-        el.src = cleanStampUrl;
-        el.style.filter = "drop-shadow(1px 2px 1.5px rgba(75, 12, 22, 0.45))";
-      });
-    };
-
-  </script>
-</body>
-</html>
