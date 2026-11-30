@@ -51,6 +51,7 @@
       height: 145mm;
       object-fit: contain;
       mix-blend-mode: multiply;
+      filter: brightness(1.15) contrast(1.6);
       opacity: 0.05;
       pointer-events: none;
       z-index: 0;
@@ -240,7 +241,6 @@
       text-shadow: 0.25px 0.25px 0 rgba(89, 20, 32, 0.25);
     }
 
-    /* Более жирный и плотный основной текст */
     .citation-text {
       font-size: 16pt;
       font-weight: 700;
@@ -251,7 +251,7 @@
       text-shadow: 0.2px 0.2px 0 rgba(26, 14, 6, 0.25);
     }
 
-    /* Подвал: подпись слева, оттиск печати правее без наложения */
+    /* Подвал */
     .footer-block {
       display: flex;
       justify-content: space-between;
@@ -261,11 +261,11 @@
       padding: 2mm 4mm 6mm 10mm;
       position: relative;
       z-index: 2;
-      gap: 6mm;
+      gap: 4mm;
     }
 
     .sign-area {
-      max-width: 86mm;
+      max-width: 82mm;
       padding-bottom: 2mm;
       flex-shrink: 1;
     }
@@ -287,18 +287,18 @@
       color: var(--ink-brown);
     }
 
-    /* Оттиск печати по силуэту флакона с мышью (без круга, смещён правее) */
+    /* Сургучный оттиск без белого фона, крупный и с живой деформацией штампа */
     .seal-stamp-box {
       position: relative;
-      width: 58mm;
-      height: 58mm;
+      width: 68mm;
+      height: 68mm;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-right: -2mm;
-      margin-bottom: -2mm;
-      transform: rotate(-8deg);
+      margin-right: -4mm;
+      margin-bottom: -4mm;
+      transform: rotate(-11deg) skew(-4deg, 2deg) scaleX(1.06);
       pointer-events: none;
     }
 
@@ -307,9 +307,9 @@
       height: 100%;
       object-fit: contain;
       mix-blend-mode: multiply;
-      /* Эффект чернильно-сургучного оттиска по контуру фигуры */
-      filter: contrast(1.45) brightness(1.06) sepia(0.45) hue-rotate(-18deg) saturate(1.6) drop-shadow(0 0 1px rgba(89, 20, 32, 0.35));
-      opacity: 0.88;
+      /* Выжигаем серый фон в чисто-белый (исчезает при multiply) + винно-сургучный оттенок */
+      filter: brightness(1.14) contrast(1.85) sepia(0.75) hue-rotate(-32deg) saturate(2.6) drop-shadow(1px 2px 1.5px rgba(75, 12, 22, 0.45));
+      opacity: 0.9;
     }
 
     @media print {
