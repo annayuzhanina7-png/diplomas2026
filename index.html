@@ -1,1 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Дипломы — Орден Золотого Флакона Puig 2026</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #FAF6EE;
+      --ink-dark: #18171A;
+      --ink-muted: #4A4642;
+      --gold-main: #B58E43;
+      --gold-dark: #8C6824;
+      --wine-accent: #5A1A28;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #2B2A2E;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ink-dark);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 12mm auto;
+      background-color: var(--bg-parchment);
+      background-image: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #F4EDE0 100%);
+      padding: 14mm;
+      position: relative;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frame-outer {
+      border: 2px solid var(--gold-main);
+      padding: 4mm;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .frame-inner {
+      border: 1px solid rgba(181, 142, 67, 0.55);
+      padding: 14mm 16mm 14mm;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--gold-dark);
+      border-style: solid;
+    }
+    .corner.tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+
+    .header-block {
+      margin-top: 2mm;
+    }
+
+    .order-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 3mm;
+    }
+
+    .doc-subtitle {
+      font-size: 10.5pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--wine-accent);
+      margin-bottom: 5mm;
+    }
+
+    .divider {
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+      margin: 0 auto;
+    }
+
+    .main-block {
+      margin: auto 0;
+      padding: 4mm 0;
+    }
+
+    .intro-text {
+      font-size: 11pt;
+      color: var(--ink-muted);
+      margin-bottom: 5mm;
+    }
+
+    .recipient-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34pt;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.1;
+      margin-bottom: 4mm;
+      border-bottom: 1px solid rgba(181, 142, 67, 0.45);
+      display: inline-block;
+      padding: 0 12mm 2mm;
+    }
+
+    .award-label {
+      font-size: 10.5pt;
+      color: var(--ink-muted);
+      margin-bottom: 4mm;
+    }
+
+    .title-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21pt;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--gold-dark);
+      line-height: 1.25;
+      margin-bottom: 7mm;
+      padding: 0 4mm;
+    }
+
+    .citation-text {
+      font-size: 11pt;
+      line-height: 1.65;
+      color: var(--ink-dark);
+      max-width: 148mm;
+      margin: 0 auto;
+    }
+
+    .footer-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      text-align: left;
+      margin-top: 6mm;
+      padding-top: 4mm;
+    }
+
+    .sign-area {
+      max-width: 95mm;
+    }
+
+    .sign-org {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 2mm;
+    }
+
+    .sign-city {
+      font-size: 9.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .seal-wrapper {
+      position: relative;
+      width: 44mm;
+      height: 44mm;
+      border-radius: 50%;
+      border: 2px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(244,234,213,0.75) 100%);
+      box-shadow: 0 0 0 3px var(--bg-parchment), 0 0 0 4px rgba(181, 142, 67, 0.5);
+      transform: rotate(-6deg);
+    }
+
+    .seal-ring-text {
+      position: absolute;
+      inset: 2mm;
+      border-radius: 50%;
+      border: 1px dashed var(--gold-dark);
+      pointer-events: none;
+    }
+
+    .seal-img {
+      width: 34mm;
+      height: 34mm;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.08);
+    }
+
+    @media print {
+      body { background: none; }
+      .page { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="diplomas-container"></div>
+  <script>
+    const diplomas = [
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Светлана Андрианова",
+        title: "«Верховная Жрица Непобедимых Invictus»",
+        text: "За блестящее владение приворотным зельем Rabanne Invictus 100 мл (66 флаконов), безупречное чувство стиля и силу характера, перед которой бессильны любые возражения!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Анастасия Елисеева",
+        title: "«Верховная Чародейка Золота Rabanne и Повелительница Рекордных Смен»",
+        text: "За тайное искусство превращать минимум ритуалов (смен) в максимальный поток золотых монет в казне ковена, за рекордную выручку за один выход, кипящий котёл чистого золота Rabanne и высший пилотаж среднего чека, который обходит даже Москву и всю Россию!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Наталья Малашенкова",
+        title: "«Алхимик Золотого Запаса Million Gold»",
+        text: "За превращение Невского проспекта в золотой прииск, безупречный вкус и умение влюбить каждого гостя в эстетику бренда!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Мария Селифонова",
+        title: "«Повелительница Голливудских Торсов»",
+        text: "За сольное покорение нового флагмана «СПБ Голливуд» и блестящие продажи Jean Paul Gaultier Le Beau, стальной характер и несгибаемый драйв!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Елена Воробьева",
+        title: "«Капитан Флотилии Le Male»",
+        text: "За виртуозную магию продаж Jean Paul Gaultier Le Male 125 мл на Невском, харизму, от которой сбиваются настройки касс, и лёгкость в работе с любым клиентом!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Анастасия Захарова",
+        title: "«Повелительница Британского Портала Penhaligon’s»",
+        text: "За блистательное ведение нишевого корнера в «Галерее», аристократичную подачу каждого «Портрета» и искусство превращать знакомство с ароматом в настоящее театральное представление!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Елена Пашина",
+        title: "«Хранительница Королевских Портретов Галереи»",
+        text: "За утончённую парфюмерную алхимию на корнере Penhaligon’s, безупречное знание тайн каждого флакона и умение подобрать идеальный эликсир для самых взыскательных гостей!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Лидия Савельева",
+        title: "«Укротительница Главного Потока Галереи»",
+        text: "За неиссякаемую энергию в самом сердце главного флагмана Петербурга, скорость реакции и талант превращать случайных прохожих в преданных поклонников брендов Puig!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Свидетельство Высшей Магии Продаж — 2026",
+        name: "Вера Псарева",
+        title: "«Амбассадор Магии Puig в Рив Гош»",
+        text: "За блестящую защиту позиций в сети «Рив Гош», профессиональную интуицию и умение влюблять клиентов в культовые ароматы с первого вдоха!",
+        org: "Высший Ковен коммерческого отдела"
+      },
+      {
+        subtitle: "Почётный Диплом Высшего Ковена — 2026",
+        name: "Елена Гавриш",
+        title: "«Великий Магистр Стратегии и Повелительница Всех Порталов»",
+        text: "За мудрое управление магическими потоками Петербурга, железную выдержку, стратегическое видение, которое превращает смелые планы в реальные миллионы, и безупречную поддержку всей команды!",
+        org: "С благодарностью от Ковена Puig СПб"
+      },
+      {
+        subtitle: "Почётный Диплом Высшего Ковена — 2026",
+        name: "Маргарита Паниева",
+        title: "«Хранительница Ковена и Всевидящее Око Торговых Залов»",
+        text: "За сверхъестественную способность одновременно держать под контролем все смены, графики от Калининграда до Дальнего Востока, чуткость к каждому консультанту и идеальный порядок в рядах нашего Ордена!",
+        org: "С благодарностью от Ковена Puig СПб"
+      },
+      {
+        subtitle: "Почётный Диплом Высшего Ковена — 2026",
+        name: "Анна Южанина",
+        title: "«Архитектор Победных Заклинаний и Укротительница Конверсии»",
+        text: "За блестящую аналитику, умение превращать «прочие продажи» в личные триумфы, неиссякаемый драйв в полях и вдохновение, с которым каждый визит в магазин становится шагом к рекорду!",
+        org: "С благодарностью от Ковена Puig СПб"
+      },
+      {
+        subtitle: "Почётный Диплом Высшего Ковена — 2026",
+        name: "Екатерина Фролова",
+        title: "«Магистр Идеальной Выкладки и Повелительница Корнера»",
+        text: "За магическое умение держать пульс всей территории, наводить безупречную красоту в каждом магазине, растить звёзд продаж и заряжать всю команду на триумфальный результат!",
+        org: "С благодарностью от Ковена Puig СПб"
+      }
+    ];
+
+    const container = document.getElementById('diplomas-container');
+
+    diplomas.forEach(item => {
+      const page = document.createElement('div');
+      page.className = 'page';
+      page.innerHTML = `
+        <div class="frame-outer">
+          <div class="frame-inner">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+
+            <div class="header-block">
+              <div class="order-title">Орден Золотого Флакона</div>
+              <div class="doc-subtitle">${item.subtitle}</div>
+              <div class="divider"></div>
+            </div>
+
+            <div class="main-block">
+              <div class="intro-text">Настоящим свитком подтверждается, что</div>
+              <div class="recipient-name">${item.name}</div>
+              <div class="award-label">официально удостоена высшего титула:</div>
+              <div class="title-badge">${item.title}</div>
+              <div class="citation-text">${item.text}</div>
+            </div>
+
+            <div class="footer-block">
+              <div class="sign-area">
+                <div class="sign-org">${item.org}</div>
+                <div class="sign-city">Санкт-Петербург • Декабрь 2026</div>
+              </div>
+              <div class="seal-wrapper" title="Печать Ордена Золотого Флакона">
+                <div class="seal-ring-text"></div>
+                <img src="bat-seal.png" alt="Печать Ордена" class="seal-img" />
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(page);
+    });
+  </script>
+</body>
+</html>
 
