@@ -5,14 +5,14 @@
   <title>Дипломы — Орден Золотого Флакона Puig 2026</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Marck+Script&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Great+Vibes&family=Marck+Script&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink-sepia: #261710;
-      --ink-soft: #4A3222;
-      --gold-rich: #9E7328;
-      --gold-light: #C49A45;
-      --wine-ink: #5E1924;
+      --ink-dark: #1F1209;
+      --ink-brown: #3B2314;
+      --gold-deep: #8A5D1B;
+      --gold-bright: #B8862D;
+      --wine-ink: #591420;
     }
 
     * {
@@ -23,21 +23,20 @@
 
     body {
       background-color: #2B2A2E;
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--ink-sepia);
+      font-family: 'Marck Script', cursive;
+      color: var(--ink-dark);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
-    /* Лист А4 с прозрачным фоном под вашу бумагу */
     .page {
       width: 210mm;
       height: 297mm;
       margin: 12mm auto;
-      background-color: #FAF3E3;
+      background-color: #F6EBD6;
       padding: 13mm;
       position: relative;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
       page-break-after: always;
       display: flex;
       flex-direction: column;
@@ -50,18 +49,18 @@
       top: 52%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 145mm;
-      height: 145mm;
+      width: 150mm;
+      height: 150mm;
       object-fit: contain;
       mix-blend-mode: multiply;
-      opacity: 0.06;
+      opacity: 0.065;
       pointer-events: none;
       z-index: 0;
     }
 
     .frame-outer {
-      border: 2px solid var(--gold-rich);
-      padding: 3.5mm;
+      border: 2px solid var(--gold-deep);
+      padding: 3mm;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -70,8 +69,8 @@
     }
 
     .frame-inner {
-      border: 1px solid rgba(158, 115, 40, 0.65);
-      padding: 12mm 15mm;
+      border: 1px solid rgba(138, 93, 27, 0.75);
+      padding: 14mm 15mm 13mm;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -80,108 +79,119 @@
       position: relative;
     }
 
-    /* Угловые каллиграфические вензеля */
-    .flourish-corner {
+    /* Крупные векторные вензеля по 4 углам */
+    .corner-svg {
       position: absolute;
-      font-size: 26pt;
-      line-height: 1;
-      color: var(--gold-rich);
+      width: 34mm;
+      height: 34mm;
+      color: var(--gold-deep);
       pointer-events: none;
     }
-    .flourish-corner.tl { top: 3mm; left: 4mm; }
-    .flourish-corner.tr { top: 3mm; right: 4mm; transform: scaleX(-1); }
-    .flourish-corner.bl { bottom: 3mm; left: 4mm; transform: scaleY(-1); }
-    .flourish-corner.br { bottom: 3mm; right: 4mm; transform: scale(-1, -1); }
+    .corner-svg.tl { top: 2mm; left: 2mm; }
+    .corner-svg.tr { top: 2mm; right: 2mm; transform: scaleX(-1); }
+    .corner-svg.bl { bottom: 2mm; left: 2mm; transform: scaleY(-1); }
+    .corner-svg.br { bottom: 2mm; right: 2mm; transform: scale(-1, -1); }
 
     /* Шапка */
     .header-block {
       margin-top: 2mm;
+      position: relative;
+      z-index: 2;
     }
 
-    .top-ornament {
-      font-size: 20pt;
-      color: var(--gold-rich);
-      letter-spacing: 0.2em;
-      margin-bottom: 2mm;
+    .top-flourish-svg {
+      width: 78mm;
+      height: 12mm;
+      color: var(--gold-deep);
+      margin: 0 auto 1mm;
+      display: block;
     }
 
     .order-title {
-      font-size: 30pt;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28pt;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--ink-sepia);
+      color: var(--ink-dark);
       line-height: 1.1;
-      margin-bottom: 3mm;
+      margin-bottom: 2.5mm;
     }
 
     .doc-subtitle {
-      font-size: 12.5pt;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-family: 'Marck Script', cursive;
+      font-size: 19pt;
       color: var(--wine-ink);
-      margin-bottom: 4mm;
+      margin-bottom: 2mm;
     }
 
-    .divider-flourish {
-      font-size: 16pt;
-      color: var(--gold-rich);
-      letter-spacing: 0.15em;
+    .mid-flourish-svg {
+      width: 95mm;
+      height: 10mm;
+      color: var(--gold-deep);
+      margin: 0 auto;
+      display: block;
     }
 
     /* Центральный рукописный блок */
     .main-block {
       margin: auto 0;
-      padding: 2mm 0;
+      padding: 1mm 0;
+      position: relative;
+      z-index: 2;
     }
 
     .intro-text {
-      font-size: 14pt;
-      font-style: italic;
-      color: var(--ink-soft);
-      margin-bottom: 3mm;
+      font-size: 18pt;
+      color: var(--ink-brown);
+      margin-bottom: 1mm;
     }
 
-    /* Эффект чернильной прописи для имени */
+    /* Размашистое имя каллиграфическим пером */
     .recipient-name {
-      font-family: 'Marck Script', cursive;
-      font-size: 46pt;
+      font-family: 'Great Vibes', cursive;
+      font-size: 56pt;
       font-weight: 400;
-      color: var(--ink-sepia);
+      color: var(--ink-dark);
       line-height: 1.15;
-      margin-bottom: 3mm;
-      padding: 0 8mm 1mm;
-      border-bottom: 1.5px solid rgba(158, 115, 40, 0.55);
-      display: inline-block;
-      text-shadow: 0.4px 0.6px 0.8px rgba(38, 23, 16, 0.25);
+      margin-bottom: 1mm;
+      padding: 0 6mm;
+      text-shadow: 0.5px 0.8px 1px rgba(31, 18, 9, 0.25);
+    }
+
+    .name-underline-svg {
+      width: 115mm;
+      height: 8mm;
+      color: var(--gold-deep);
+      margin: -2mm auto 3mm;
+      display: block;
     }
 
     .award-label {
-      font-size: 13.5pt;
-      font-style: italic;
-      color: var(--ink-soft);
-      margin-bottom: 4mm;
+      font-size: 17.5pt;
+      color: var(--ink-brown);
+      margin-bottom: 2mm;
     }
 
-    /* Рукописный титул чернилами */
+    /* Витиеватый титул */
     .title-badge {
-      font-family: 'Bad Script', cursive;
-      font-size: 23pt;
+      font-family: 'Great Vibes', cursive;
+      font-size: 32pt;
       font-weight: 400;
       color: var(--wine-ink);
-      line-height: 1.35;
-      margin-bottom: 6mm;
+      line-height: 1.25;
+      margin-bottom: 5mm;
       padding: 0 2mm;
-      text-shadow: 0.3px 0.5px 0.6px rgba(94, 25, 36, 0.2);
+      text-shadow: 0.4px 0.6px 0.8px rgba(89, 20, 32, 0.22);
     }
 
+    /* Текст заслуг рукописным пером */
     .citation-text {
-      font-size: 15pt;
-      font-weight: 600;
-      line-height: 1.55;
-      color: var(--ink-sepia);
-      max-width: 154mm;
+      font-family: 'Marck Script', cursive;
+      font-size: 18pt;
+      line-height: 1.48;
+      color: var(--ink-dark);
+      max-width: 156mm;
       margin: 0 auto;
     }
 
@@ -191,73 +201,69 @@
       justify-content: space-between;
       align-items: flex-end;
       text-align: left;
-      margin-top: 4mm;
-      padding-top: 4mm;
-      border-top: 1px solid rgba(158, 115, 40, 0.4);
+      margin-top: 2mm;
+      padding: 2mm 6mm 1mm;
+      position: relative;
+      z-index: 2;
     }
 
     .sign-area {
-      max-width: 102mm;
-      padding-bottom: 2mm;
+      max-width: 96mm;
+      padding-bottom: 3mm;
     }
 
     .sign-org {
-      font-size: 16.5pt;
-      font-weight: 700;
-      color: var(--ink-sepia);
+      font-family: 'Marck Script', cursive;
+      font-size: 19pt;
+      color: var(--ink-dark);
+      line-height: 1.2;
       margin-bottom: 1.5mm;
     }
 
     .sign-city {
+      font-family: 'Cormorant Garamond', serif;
       font-size: 11.5pt;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--ink-brown);
     }
 
-    /* Круглая печать с летучей мышью */
+    /* Увеличенная круглая печать во весь диаметр без белого фона */
     .seal-wrapper {
       position: relative;
-      width: 48mm;
-      height: 48mm;
+      width: 58mm;
+      height: 58mm;
       border-radius: 50%;
-      border: 2px solid var(--gold-rich);
+      border: 2.5px solid var(--gold-deep);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 3px transparent, 0 0 0 4.5px rgba(158, 115, 40, 0.55);
+      background: transparent;
+      box-shadow: 0 0 0 3px transparent, 0 0 0 5px rgba(138, 93, 27, 0.65);
       transform: rotate(-6deg);
+      overflow: hidden;
     }
 
     .seal-ring {
       position: absolute;
-      inset: 2.2mm;
+      inset: 2.5mm;
       border-radius: 50%;
-      border: 1px dashed var(--gold-rich);
+      border: 1px dashed var(--gold-deep);
       pointer-events: none;
+      z-index: 2;
     }
-
-    .seal-caption-top, .seal-caption-bottom {
-      position: absolute;
-      font-size: 6.5pt;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-rich);
-    }
-    .seal-caption-top { top: 3.2mm; }
-    .seal-caption-bottom { bottom: 3.2mm; }
 
     .seal-img {
-      width: 31mm;
-      height: 31mm;
+      width: 53mm;
+      height: 53mm;
       object-fit: contain;
       mix-blend-mode: multiply;
-      filter: contrast(1.12);
+      filter: contrast(1.18);
+      z-index: 1;
     }
 
-    /* При печати на вашей бумаге фон отключается автоматически */
+    /* Прозрачный фон при печати на вашем пергаменте */
     @media print {
       body { background: none; }
       .page {
@@ -271,6 +277,30 @@
 <body>
   <div id="diplomas-container"></div>
   <script>
+    const cornerFlourishSVG = `
+      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M6 112 C6 55, 18 18, 112 6" stroke-width="2.2"/>
+        <path d="M14 96 C16 52, 32 28, 96 14" stroke-width="1.3"/>
+        <path d="M22 72 C24 44, 42 28, 72 22" stroke-width="1"/>
+        <path d="M6 112 C22 112, 32 98, 22 86 C14 78, 4 86, 12 96" stroke-width="1.6"/>
+        <path d="M112 6 C112 22, 98 32, 86 22 C78 14, 86 4, 96 12" stroke-width="1.6"/>
+        <path d="M36 36 C48 22, 66 32, 54 46 C44 56, 30 44, 40 34" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+      </svg>
+    `;
+
+    const dividerFlourishSVG = `
+      <svg viewBox="0 0 360 36" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M180 18 C155 4, 125 32, 95 18 C72 7, 45 26, 15 18" stroke-width="1.6"/>
+        <path d="M180 18 C205 4, 235 32, 265 18 C288 7, 315 26, 345 18" stroke-width="1.6"/>
+        <path d="M145 18 C135 8, 120 10, 122 20 C124 28, 138 26, 134 17" stroke-width="1.2"/>
+        <path d="M215 18 C225 8, 240 10, 238 20 C236 28, 222 26, 226 17" stroke-width="1.2"/>
+        <path d="M180 7 L184 18 L180 29 L176 18 Z" fill="currentColor"/>
+        <circle cx="163" cy="18" r="2" fill="currentColor"/>
+        <circle cx="197" cy="18" r="2" fill="currentColor"/>
+      </svg>
+    `;
+
     const diplomas = [
       {
         subtitle: "Свидетельство Высшей Магии Продаж — 2026",
@@ -374,21 +404,22 @@
         <img src="IMG_8604.jpeg" class="watermark">
         <div class="frame-outer">
           <div class="frame-inner">
-            <span class="flourish-corner tl">❧</span>
-            <span class="flourish-corner tr">❧</span>
-            <span class="flourish-corner bl">❧</span>
-            <span class="flourish-corner br">❧</span>
+            <div class="corner-svg tl">${cornerFlourishSVG}</div>
+            <div class="corner-svg tr">${cornerFlourishSVG}</div>
+            <div class="corner-svg bl">${cornerFlourishSVG}</div>
+            <div class="corner-svg br">${cornerFlourishSVG}</div>
 
             <div class="header-block">
-              <div class="top-ornament">༺ ⚜ ༻</div>
+              <div class="top-flourish-svg">${dividerFlourishSVG}</div>
               <div class="order-title">Орден Золотого Флакона</div>
               <div class="doc-subtitle">${item.subtitle}</div>
-              <div class="divider-flourish">─── ❖ ───</div>
+              <div class="mid-flourish-svg">${dividerFlourishSVG}</div>
             </div>
 
             <div class="main-block">
               <div class="intro-text">Настоящим свитком подтверждается, что</div>
               <div class="recipient-name">${item.name}</div>
+              <div class="name-underline-svg">${dividerFlourishSVG}</div>
               <div class="award-label">официально удостоена высшего титула:</div>
               <div class="title-badge">${item.title}</div>
               <div class="citation-text">${item.text}</div>
@@ -401,9 +432,7 @@
               </div>
               <div class="seal-wrapper">
                 <div class="seal-ring"></div>
-                <span class="seal-caption-top">Северный Ковен</span>
                 <img src="IMG_8604.jpeg" class="seal-img">
-                <span class="seal-caption-bottom">PUIG • 2026</span>
               </div>
             </div>
           </div>
