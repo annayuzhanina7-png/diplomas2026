@@ -14,11 +14,7 @@
       --wine-ink: #591420;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: #2B2A2E;
@@ -76,7 +72,6 @@
       position: relative;
     }
 
-    /* Угловые вензеля с крупными мастями */
     .corner-box {
       position: absolute;
       width: 35mm;
@@ -89,10 +84,7 @@
     .corner-box.bl { bottom: 2mm; left: 2mm; }
     .corner-box.br { bottom: 2mm; right: 2mm; }
 
-    .corner-svg {
-      width: 100%;
-      height: 100%;
-    }
+    .corner-svg { width: 100%; height: 100%; }
     .corner-box.tr .corner-svg { transform: scaleX(-1); }
     .corner-box.bl .corner-svg { transform: scaleY(-1); }
     .corner-box.br .corner-svg { transform: scale(-1, -1); }
@@ -107,7 +99,6 @@
     .corner-box.bl .corner-suit { bottom: 5mm; left: 5.5mm; color: var(--ink-dark); }
     .corner-box.br .corner-suit { bottom: 5mm; right: 5.5mm; color: var(--wine-ink); }
 
-    /* Боковые центральные медальоны на пустых полях слева и справа */
     .side-suit-medallion {
       position: absolute;
       top: 50%;
@@ -122,22 +113,10 @@
     }
     .side-suit-medallion.left { left: 2.5mm; }
     .side-suit-medallion.right { right: 2.5mm; }
+    .side-suit-medallion .orn { font-size: 11pt; line-height: 1; }
+    .side-suit-medallion .suit-big { font-size: 20pt; line-height: 1; }
 
-    .side-suit-medallion .orn {
-      font-size: 11pt;
-      line-height: 1;
-    }
-    .side-suit-medallion .suit-big {
-      font-size: 20pt;
-      line-height: 1;
-    }
-
-    /* Шапка */
-    .header-block {
-      margin-top: 1mm;
-      position: relative;
-      z-index: 2;
-    }
+    .header-block { margin-top: 1mm; position: relative; z-index: 2; }
 
     .suits-ribbon {
       display: flex;
@@ -148,11 +127,7 @@
       color: var(--gold-deep);
     }
 
-    .ribbon-wing {
-      width: 34mm;
-      height: 8mm;
-      color: var(--gold-deep);
-    }
+    .ribbon-wing { width: 34mm; height: 8mm; color: var(--gold-deep); }
     .ribbon-wing.right { transform: scaleX(-1); }
 
     .suits-cluster {
@@ -184,7 +159,6 @@
       margin-bottom: 2mm;
     }
 
-    /* Разделители с крупной мастью строго по центру */
     .divider-with-suit {
       display: flex;
       align-items: center;
@@ -193,27 +167,11 @@
       margin: 0 auto;
     }
 
-    .divider-half-svg {
-      width: 44mm;
-      height: 9mm;
-      color: var(--gold-deep);
-    }
-    .divider-half-svg.right {
-      transform: scaleX(-1);
-    }
+    .divider-half-svg { width: 44mm; height: 9mm; color: var(--gold-deep); }
+    .divider-half-svg.right { transform: scaleX(-1); }
+    .center-suit { font-size: 18pt; line-height: 1; }
 
-    .center-suit {
-      font-size: 18pt;
-      line-height: 1;
-    }
-
-    /* Центральный блок */
-    .main-block {
-      margin: auto 0;
-      padding: 1mm 0;
-      position: relative;
-      z-index: 2;
-    }
+    .main-block { margin: auto 0; padding: 1mm 0; position: relative; z-index: 2; }
 
     .intro-text {
       font-size: 15.5pt;
@@ -231,15 +189,8 @@
       margin-bottom: 1mm;
     }
 
-    .name-side-flourish {
-      width: 24mm;
-      height: 12mm;
-      color: var(--gold-deep);
-      flex-shrink: 0;
-    }
-    .name-side-flourish.right {
-      transform: scaleX(-1);
-    }
+    .name-side-flourish { width: 24mm; height: 12mm; color: var(--gold-deep); flex-shrink: 0; }
+    .name-side-flourish.right { transform: scaleX(-1); }
 
     .recipient-name {
       font-family: 'Alex Brush', cursive;
@@ -252,9 +203,7 @@
       text-shadow: 0.6px 0.7px 0.4px rgba(26, 14, 6, 0.35);
     }
 
-    .name-divider-wrap {
-      margin: -1mm auto 3.5mm;
-    }
+    .name-divider-wrap { margin: -1mm auto 3.5mm; }
 
     .award-label {
       font-size: 15pt;
@@ -285,7 +234,6 @@
       text-shadow: 0.2px 0.2px 0 rgba(26, 14, 6, 0.25);
     }
 
-    /* Подвал */
     .footer-block {
       display: flex;
       justify-content: space-between;
@@ -298,11 +246,7 @@
       gap: 4mm;
     }
 
-    .sign-area {
-      max-width: 82mm;
-      padding-bottom: 2mm;
-      flex-shrink: 1;
-    }
+    .sign-area { max-width: 82mm; padding-bottom: 2mm; flex-shrink: 1; }
 
     .sign-org {
       font-size: 15.5pt;
@@ -321,7 +265,6 @@
       color: var(--ink-brown);
     }
 
-    /* Естественный оттиск флакона без белого фона и без красного окрашивания */
     .seal-stamp-box {
       position: relative;
       width: 64mm;
@@ -336,19 +279,11 @@
       pointer-events: none;
     }
 
-    .seal-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+    .seal-img { width: 100%; height: 100%; object-fit: contain; }
 
     @media print {
       body { background: none; }
-      .page {
-        margin: 0;
-        box-shadow: none;
-        background: transparent !important;
-      }
+      .page { margin: 0; box-shadow: none; background: transparent !important; }
     }
   </style>
 </head>
@@ -430,7 +365,9 @@
         title: "«Хранительница Королевских Портретов Галереи»",
         text: "За утончённую парфюмерную алхимию на корнере Penhaligon’s, безупречное знание тайн каждого флакона и умение подобрать идеальный эликсир для самых взыскательных гостей!",
         org: "Высший Ковен коммерческого отдела"
-      },
+      }
+    ];
+    const diplomasPart2 = [
       {
         subtitle: "Свидетельство Высшей Магии Продаж — 2026",
         name: "Лидия Савельева",
@@ -475,9 +412,10 @@
       }
     ];
 
+    const allDiplomas = diplomas.concat(diplomasPart2);
     const container = document.getElementById('diplomas-container');
 
-    diplomas.forEach(item => {
+    allDiplomas.forEach(item => {
       const page = document.createElement('div');
       page.className = 'page';
       page.innerHTML = `
@@ -541,3 +479,45 @@
               <div class="sign-area">
                 <div class="sign-org">${item.org}</div>
                 <div class="sign-city">Санкт-Петербург • Декабрь 2026</div>
+              </div>
+              <div class="seal-stamp-box">
+                <img src="IMG_8604.jpeg" class="seal-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(page);
+    });
+
+    const rawImg = new Image();
+    rawImg.src = "IMG_8604.jpeg";
+    rawImg.onload = function () {
+      const stampCanvas = document.createElement("canvas");
+      stampCanvas.width = rawImg.width;
+      stampCanvas.height = rawImg.height;
+      const sCtx = stampCanvas.getContext("2d");
+      sCtx.drawImage(rawImg, 0, 0);
+
+      const imgData = sCtx.getImageData(0, 0, stampCanvas.width, stampCanvas.height);
+      const d = imgData.data;
+
+      for (let i = 0; i < d.length; i += 4) {
+        const brightness = (d[i] + d[i + 1] + d[i + 2]) / 3;
+        if (brightness > 220) {
+          d[i + 3] = 0;
+        } else {
+          d[i + 3] = 225;
+        }
+      }
+
+      sCtx.putImageData(imgData, 0, 0);
+      const cleanStampUrl = stampCanvas.toDataURL("image/png");
+
+      document.querySelectorAll(".seal-img, .watermark").forEach(el => {
+        el.src = cleanStampUrl;
+      });
+    };
+  </script>
+</body>
+</html>
